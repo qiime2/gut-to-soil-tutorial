@@ -5,7 +5,7 @@ The gut-to-soil tutorial is intended to be the primary entry point for new users
 As we progress, you can run the commands from the tutorial on your own computer and you will be presented with exercises and solutions to encourage you to explore and interpret the results of the analysis steps.
 
 This tutorial assumes two things:
- * First, that you've read [Getting Started with QIIME 2](https://amplicon-docs.qiime2.org/en/stable/explanations/getting-started/). This will help you understand some of the informatics-y jargon used here. Also, see [the project glossary](https://news.rachis.org/en/latest/glossary/) for help with our jargon.
+ * First, that you've read [Getting Started with QIIME 2](https://docs.qiime2.org/en/stable/explanations/getting-started/). This will help you understand some of the informatics-y jargon used here. Also, see [the project glossary](https://news.rachis.org/en/latest/glossary/) for help with our jargon.
  * And second, that you have a working installation of QIIME 2 (learn how to install QIIME 2 at https://install.qiime2.org). If you'd rather not install QIIME 2 before reading this document, all outputs that will be generated are linked from this document - so, the QIIME 2 installation is optional, but the tutorial is written assuming that you're running each command (including those in the Exercises) as they are presented.
 
 (gut-to-soil-tutorial:data)=
@@ -80,7 +80,7 @@ If you received errors with these steps, we recommend looking for similar posts 
 Before starting the analysis, we'll explore the sample metadata to get familiarized with [the samples used in this study](#gut-to-soil-tutorial:tutorial-data).
 Sample metadata generally contains per-sample information relevant to your study.
 In this tutorial, the sample metadata includes information such as the sample type (see the `SampleType` column), the sample's pH at time of collection (see the `Compost pH` column), which of our biological replicates it came from (see the `Bucket` column), which composting timepoint the sample came from (if relevant, see the `Composting Time Point` column), and more.
-To learn about metadata in QIIME 2, including how it should be formatted, refer to our documentation on the [metadata format](https://use.rachis.org/en/latest/references/metadata.html).
+To learn about metadata in QIIME 2, including how it should be formatted, refer to our documentation on the [metadata format](https://use.rachis.org/en/latest/references/metadata/).
 
 ::::{margin}
 :::{tip}
@@ -128,7 +128,7 @@ Visualizations can also be viewed by loading them with [`rachis-view`](https://v
 
 ::::{margin}
 :::{tip}
-You can learn more about viewing Visualizations, including alternatives to `rachis-view` if needed, [in the QIIME 2 documentation](https://use.rachis.org/en/latest/how-to-guides/view-visualizations.html).
+You can learn more about viewing Visualizations, including alternatives to `rachis-view` if needed, [in the QIIME 2 documentation](https://use.rachis.org/en/latest/how-to-guides/view-visualizations/).
 :::
 ::::
 
@@ -168,12 +168,12 @@ A fastq manifest is a specific type of sample metadata file.
 Specifically, it's one that contains `forward-absolute-filepath` and `reverse-absolute-filepath` columns, with absolute file paths present for every sample identifier in the table.
 
 Because sequence data can be delivered to you in many different forms, it's not possible to cover the varieties here.
-Instead, we refer you to [How to import data for use with QIIME 2](https://amplicon-docs.qiime2.org/en/latest/how-to-guides/how-to-import.html) to learn how to import your data.
-If you want to learn why importing is necessary, refer to [Why importing is necessary](https://amplicon-docs.qiime2.org/en/latest/explanations/why-importing.html).
+Instead, we refer you to [How to import data for use with QIIME 2](https://docs.qiime2.org/en/latest/how-to-guides/how-to-import/) to learn how to import your data.
+If you want to learn why importing is necessary, refer to [Why importing is necessary](https://docs.qiime2.org/en/latest/explanations/why-importing/).
 
 To simplify processing of your data, we recommend that you ask your sequencing center to provide data already demultiplexed.
 This should be something they can easily do, and it simplifies processing as you don't need to know how data was barcoded for multiplexed sequencing.
-You can also ask them to provide a fastq manifest file for your sequencing data, which should be easy for them to generate based on the [file specification](https://amplicon-docs.qiime2.org/en/latest/how-to-guides/how-to-import.html#import-fastq-manifest); if they're not able to do this, you can use a tool like [fq-manifestor](https://forum.qiime2.org/t/fq-manifestor-a-web-app-for-generating-fastq-manifest-files/34114) to generate one.
+You can also ask them to provide a fastq manifest file for your sequencing data, which should be easy for them to generate based on the [file specification](https://docs.qiime2.org/en/latest/how-to-guides/how-to-import/#import-fastq-manifest); if they're not able to do this, you can use a tool like [fq-manifestor](https://forum.qiime2.org/t/fq-manifestor-a-web-app-for-generating-fastq-manifest-files/34114) to generate one.
 
 ## Summarize demultiplexed sequences
 
@@ -278,7 +278,7 @@ asv_seqs, asv_table, denoising_stats, base_transition_stats = use.action(
 
 One of the outputs created by DADA2, `denoising-stats`, is a summary of the denoising run.
 That is generated as an Artifact, so it can't be viewed directly.
-However, this is one of many `rachis` types that can be [viewed as Metadata](https://use.rachis.org/en/latest/how-to-guides/artifacts-as-metadata.html)—a very powerful concept that we'll use again later in this tutorial.
+However, this is one of many `rachis` types that can be [viewed as Metadata](https://use.rachis.org/en/latest/how-to-guides/artifacts-as-metadata/)—a very powerful concept that we'll use again later in this tutorial.
 Learning to view artifacts as Metadata creates nearly infinite possibilities for how you can explore your microbiome data with QIIME 2.
 
 To do this, we'll again use the [q2-metadata plugin's `tabulate` visualizer](xref:rachis-library-target#q2-action-metadata-tabulate), but this time we'll apply it to the DADA2 statistics.
@@ -313,7 +313,7 @@ The samples with identifiers `21f2e6d0`, `9d3aefae`, and `27c41e29` had the lowe
 :::{exercise} Merging metadata.
 :label: merge-metadata
 If it's frustrating to switch back and forth between visualizations to answer the question in the last exercise, you can create a combined tabulation of the metadata.
-Try to do that by adapting the instructions in [How to merge metadata](https://use.rachis.org/en/latest/how-to-guides/merge-metadata.html).
+Try to do that by adapting the instructions in [How to merge metadata](https://use.rachis.org/en/latest/how-to-guides/merge-metadata/).
 
 This is also useful if you want to create a large tabular summary describing your samples following analysis, as you can include as many different metadata objects as you'd like in these summaries.
 We'll do this again soon.
@@ -421,7 +421,7 @@ We don't recommend OTU clustering in most workflows, nor do we apply it in the g
 We instead recommend ASVs as features in marker gene studies because they provide higher resolution, improve reproducibility, and facilitate more accurate taxonomic classification.
 Because ASVs represent exact amplicon sequences, they can be consistently identified across samples and datasets and facilitate comparisons across microbiome studies.
 
-It is however possible to do OTU clustering with QIIME 2, and you can find instructions in [our documentation](https://amplicon-docs.qiime2.org/en/latest/how-to-guides/cluster-reads-into-otus/) if you'd like to do this.
+It is however possible to do OTU clustering with QIIME 2, and you can find instructions in [our documentation](https://docs.qiime2.org/en/latest/how-to-guides/cluster-reads-into-otus/) if you'd like to do this.
 [](#fig-otu-vs-asv) illustrates how the ASVs in the example data might be grouped into OTUs.
 Notice that the resolution of the resulting feature table is lower: ASVs 9 and 10, for example, are grouped into OTU7, and that masks the observation that ASV10 is absent from several of the earlier samples in our time series.
 This may therefore be masking useful information that could have been lost from our study.
@@ -630,7 +630,7 @@ If many of your sequences are in that category, it may indicate that there is a 
 (compare-taxonomic-annotations)=
 :::{tip}
 If you want to compare taxonomic annotations achieved with different classifiers, you can do that with the [`feature-table tabulate-seqs` action](xref:rachis-library-target#q2-action-feature-table-tabulate-seqs) by passing in multiple `FeatureData[Taxonomy]` artifacts.
-See an example of what that result might look like [here](https://view.qiime2.org/visualization/?src=https://zenodo.org/api/records/13887457/files/asv-seqs-ms10.qzv/content).
+See an example of what that result might look like [here](https://view.rachis.org/visualization/?src=https://zenodo.org/api/records/13887457/files/asv-seqs-ms10.qzv/content).
 
 While you have that visualization loaded, take a look at the data provenance.
 The complexity of that data provenance should give you an idea of why it's helpful to have the computer record all of this information, rather than trying to embed it all in file names or keep track of it in your written notes.
@@ -1428,7 +1428,7 @@ As a result, we hope that regardless of where your interests lie in microbiome s
 
 As you start your journey in microbiome science we urge you to keep HEC systems in mind.
 Broader adoption of HEC technology isn't something we envision happening quickly or universally, but because of the scale of the problems, even small advances can have far-reaching impacts.
-If you're interested in HEC-related problems and solutions, feel free to connect with us through the [Compost Microbiome Lab (CML 🐪)](https://cap-lab.us/projects/compost-microbiome-lab/).
+If you're interested in HEC-related problems and solutions, feel free to connect with us through the [Compost Microbiome Lab (CML 🐪)](https://www.caplab.dev/projects/compost-microbiome-lab).
 Find a longer discussion of this [here](https://gut-to-soil-tutorial.readthedocs.io/en/latest/why/).
 
 :::{note} Citation
@@ -1450,5 +1450,5 @@ Preprint, Zenodo, 2026. https://doi.org/10.5281/zenodo.23237291
  With this reference, reducing it from 8192 to 2048 roughly halves the memory needed to train and to run the classifier, but on the sequences in this tutorial it also reduces the number of ASVs classified to genus level by about a quarter and to species level by about half; the assignments that are made agree with the default classifier's, so the cost is resolution rather than error.
  When training your own classifier, leave both parameters at their defaults unless you run out of memory.
  If you do, note that reducing `chunk_size` alone made little difference to peak memory in our testing; the memory saving comes mainly from `n_features`, and the two together reduce it further.
- Reducing the number of classes (for example, by collapsing the reference taxonomy to genus level with `rescript edit-taxonomy`) or using a pre-trained classifier from the [QIIME 2 Library](https://library.qiime2.org) are alternatives that avoid this trade-off.
+ Reducing the number of classes (for example, by collapsing the reference taxonomy to genus level with `rescript edit-taxonomy`) or using a pre-trained classifier from the [`rachis-library`](https://library.rachis.org) are alternatives that avoid this trade-off.
  This footnote text, the parameter modifications made for classifier training in the tutorial, and the analyses described here were prepared with AI assistance.
