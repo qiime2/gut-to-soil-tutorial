@@ -128,7 +128,7 @@ Visualizations can also be viewed by loading them with [`rachis-view`](https://v
 
 ::::{margin}
 :::{tip}
-You can learn more about viewing Visualizations, including alternatives to `rachis-view` if needed, [in the QIIME 2 documentation](https://use.rachis.org/en/latest/how-to-guides/view-visualizations/).
+You can learn more about viewing Visualizations, including alternatives to `rachis-view` if needed, [in *Using `rachis`*](https://use.rachis.org/en/latest/how-to-guides/view-visualizations/).
 :::
 ::::
 
