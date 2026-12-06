@@ -29,6 +29,9 @@ make html
 
 (Alternatively, `make preview` or `make fast-preview` can speed up test builds.)
 
+`make html` also runs `add_plausible.py` on the build output, before the data are copied in: it adds the snippet for the Plausible site `gut-to-soil-tutorial.readthedocs.io` at https://stats.rachis.org to every page, because the book theme's `analytics_plausible` option can't add the inline `plausible.init()` call that the tracker needs.
+The tracker ignores visits from `localhost`, so local builds record nothing; remove the script and its line in the `Makefile` once the theme can add the snippet itself.
+
 ### Figures
 
 The figures under `docs/figures/` are MyST `{figure}` fragments, one per figure, that the tutorial page includes where the figure is first cited.
