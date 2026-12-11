@@ -597,9 +597,9 @@ You'll notice that the default output path for this annotated classifier is the 
 ### Identifying taxonomic classifiers in your own work
 
 When you're ready to work on your own data, one of the choices you'll need to make is what classifier to use for your data.
-You can discover pre-trained classifiers, including classifiers for the most recent versions of GTDB and SILVA, on the [`rachis-library`](https://library.rachis.org).
+You can discover pre-trained classifiers, including classifiers for the most recent versions of GTDB and SILVA, on the [`rachis-library`](https://library.rachis.org/data-resources).
 If you don't find a classifier that will work for you there, you may be able to [find one on the Forum](https://forum.qiime2.org/tag/taxonomy) or you can [train your own](https://github.com/bokulich-lab/RESCRIPt).
-If you do plan to train your own, we recommend the use of environment-weighted classifiers [@10.1038/s41467-019-12669-6], also available from the [`rachis-library`](https://library.rachis.org).
+If you do plan to train your own, we recommend the use of environment-weighted classifiers [@10.1038/s41467-019-12669-6], also available from the [`rachis-library`](https://library.rachis.org/data-resources).
 
 ### Apply our taxonomy classifier
 
@@ -1450,5 +1450,5 @@ Preprint, Zenodo, 2026. https://doi.org/10.5281/zenodo.23237291
  With this reference, reducing it from 8192 to 2048 roughly halves the memory needed to train and to run the classifier, but on the sequences in this tutorial it also reduces the number of ASVs classified to genus level by about a quarter and to species level by about half; the assignments that are made agree with the default classifier's, so the cost is resolution rather than error.
  When training your own classifier, leave both parameters at their defaults unless you run out of memory.
  If you do, note that reducing `chunk_size` alone made little difference to peak memory in our testing; the memory saving comes mainly from `n_features`, and the two together reduce it further.
- Reducing the number of classes (for example, by collapsing the reference taxonomy to genus level with `rescript edit-taxonomy`) or using a pre-trained classifier from the [`rachis-library`](https://library.rachis.org) are alternatives that avoid this trade-off.
+ Reducing the number of classes (for example, by collapsing the reference taxonomy to genus level with `rescript edit-taxonomy`) or using a pre-trained classifier from the [`rachis-library`](https://library.rachis.org/data-resources) are alternatives that avoid this trade-off.
  This footnote text, the parameter modifications made for classifier training in the tutorial, and the analyses described here were prepared with AI assistance.
