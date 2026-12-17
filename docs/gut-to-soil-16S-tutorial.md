@@ -88,6 +88,12 @@ To learn more about metadata standards, you can refer to [Chloe Herman's video o
 :::
 ::::
 
+:::{warning}
+If you're running in the workshop container, be sure to change into the `$HOME/data` directory (`cd $HOME/data`) before you create your working directory.
+Files that you save anywhere else in the container won't be there the next time you start it.
+See [How to use the workshop container](https://use.rachis.org/en/latest/how-to-guides/use-the-workshop-container/) for details.
+:::
+
 First, create a directory to work on this tutorial in and then change into that directory.
 
 ```shell
